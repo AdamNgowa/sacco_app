@@ -1,0 +1,24 @@
+# Secrets: never commit these
+.env
+*.pem
+*.key
+
+# Java / Maven
+target/
+*.class
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Node (for the frontend later)
+node_modules/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local uploads
+uploads/
