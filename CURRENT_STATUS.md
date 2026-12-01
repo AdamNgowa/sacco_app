@@ -67,7 +67,7 @@ Phase 0 is done in slices, not all at once. Slice A is needed before Phase 2 (0.
 - 1.3.4 `dev` profile, `ddl-auto=validate`, `open-in-view=false` — DONE
 - 1.3.5 One source of truth for the DB password (`.env` imported by Spring) — DONE
 - 1.3.6 App starts from IntelliJ and from `mvnw spring-boot:run` — DONE
-- 1.3.7 `/actuator/health` returns `UP` in the browser (still to confirm)
+- 1.3.7 `/actuator/health` returns `UP` in the browser — DONE
 
 ### 1.4 Test infrastructure (Pass 2)
 - 1.4.1 Testcontainers dependencies (PostgreSQL) — DONE
@@ -85,9 +85,9 @@ Phase 0 is done in slices, not all at once. Slice A is needed before Phase 2 (0.
 ### 1.6 CI and secret scanning (Pass 2)
 - 1.6.1 GitHub Actions workflow: build and test on every push — DONE
 - 1.6.2 Testcontainers tests run in CI — DONE
-- 1.6.3 Secret scanning in CI
+- 1.6.3 Secret scanning in CI — DONE
 - 1.6.4 Local secret scanning (git hook)
-- 1.6.5 Upgrade `actions/setup-java` from v4 to v5 (v4 is deprecated)
+- 1.6.5 Upgrade `actions/setup-java` from v4 to v5 — DONE
 
 ### 1.7 Structure and quality (Pass 2)
 - 1.7.1 OpenAPI / Swagger UI
