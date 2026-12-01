@@ -1,0 +1,40 @@
+# Builds the backend and runs every test ona clean machine each time code is pushed.
+# If it passes here, it does not depend on anything that exists only on one laptop.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The job only needs to read the code. Giving it nothing more limits the damage
+# if a build step is compromised.
+permissions:
+  contents: read
+
+jobs:
+  backend-tests:
+    name: Backend build and tests
+    runs-on: ubuntu-latest
+    # A hung job should fail, not quietly use up free build minutes
+    timeout-minutes: 15
+    defaults:
+      run:
+        # The maven project lives in backend/, not in the repo root.run:
+        working-directory: backend
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v5
+
+      - name: Set up java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          # Keeps downloaded libraries between runs so later builds are faster.
+          cache: maven
+
+      # 'verify' compiles, runs all tests (Testcontainers use the Docker
+      # that comes with the runner) and builds the jar.
+      - name: Build and run all tests
+        run: ./mvnw --batch-mode verify
