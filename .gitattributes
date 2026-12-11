@@ -1,0 +1,16 @@
+# Let Git normalise text files to LF inside the repository.
+* text=auto
+
+# Scripts that run on Linux must never get CRLF, or they fail with
+# confusing errors ("bad interpreter"). This includes our hook.
+mvnw text eol=lf
+.githooks/* text eol=lf
+*.sh text eol=lf
+
+# Windows batch files need CRLF.
+*.cmd text eol=crlf
+
+# Never touch binary files.
+*.png binary
+*.jpg binary
+*.pdf binary

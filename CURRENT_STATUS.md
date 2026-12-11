@@ -93,7 +93,7 @@ Phase 0 is done in slices, not all at once. Slice A is needed before Phase 2 (0.
 - 1.7.1 OpenAPI / Swagger UI
 - 1.7.2 `test` and `prod` profiles
 - 1.7.3 Formatting and linting
-- 1.7.4 `.gitattributes` for line endings (removes the LF/CRLF warnings)
+- 1.7.4 `.gitattributes` for line endings (removes the LF/CRLF warnings) - DONE
 
 ### 1.8 Frontend skeleton
 - 1.8.1 React + TypeScript project with Vite
