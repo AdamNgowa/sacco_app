@@ -86,7 +86,7 @@ Phase 0 is done in slices, not all at once. Slice A is needed before Phase 2 (0.
 - 1.6.1 GitHub Actions workflow: build and test on every push — DONE
 - 1.6.2 Testcontainers tests run in CI — DONE
 - 1.6.3 Secret scanning in CI — DONE
-- 1.6.4 Local secret scanning (git hook)
+- 1.6.4 Local secret scanning - DONE
 - 1.6.5 Upgrade `actions/setup-java` from v4 to v5 — DONE
 
 ### 1.7 Structure and quality (Pass 2)
@@ -110,10 +110,7 @@ Phase 0 is done in slices, not all at once. Slice A is needed before Phase 2 (0.
 
 ## NEXT STEP
 
-**Phase 1, task 1.6.3: secret scanning in CI.** Add a second job to the GitHub Actions workflow that scans the full git history for leaked secrets, so a committed password fails the build. First, a small related fix: upgrade `actions/setup-java` to v5 (1.6.5).
-
-After that: 1.6.4 (local secret check before commits), then 1.4.4 and the rest of 1.7, then 1.8 (frontend skeleton).
-
+1.7 Structure and quality (Pass 2)
 ---
 
 ## Open notes
