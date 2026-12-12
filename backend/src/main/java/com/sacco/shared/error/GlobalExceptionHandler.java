@@ -25,8 +25,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     // One problem with one field, so the frontend can show the message next to the right input.
-    public record FieldViolation(String field, String message) {
-    }
+    public record FieldViolation(String field, String message) {}
 
     // The client sent data that breaks our rules (for example an empty required field).
     // This is the client's mistake, not a server fault, so we tell them exactly what to fix
@@ -38,13 +37,17 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             HttpStatusCode status,
             WebRequest request) {
 
-        List<FieldViolation> violations = ex.getBindingResult().getFieldErrors().stream()
-                .map(error -> new FieldViolation(error.getField(), error.getDefaultMessage()))
-                .toList();
+        List<FieldViolation> violations =
+                ex.getBindingResult().getFieldErrors().stream()
+                        .map(
+                                error ->
+                                        new FieldViolation(
+                                                error.getField(), error.getDefaultMessage()))
+                        .toList();
 
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
-                HttpStatus.BAD_REQUEST,
-                "One or more fields are invalid.");
+        ProblemDetail problem =
+                ProblemDetail.forStatusAndDetail(
+                        HttpStatus.BAD_REQUEST, "One or more fields are invalid.");
         problem.setTitle("Validation failed");
         problem.setProperty("code", "VALIDATION_FAILED");
         problem.setProperty("fieldErrors", violations);
@@ -60,9 +63,10 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     public ProblemDetail handleUnexpected(Exception ex) {
         log.error("Unhandled exception", ex);
 
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
-                HttpStatus.INTERNAL_SERVER_ERROR,
-                "An unexpected error occurred. Please try again later.");
+        ProblemDetail problem =
+                ProblemDetail.forStatusAndDetail(
+                        HttpStatus.INTERNAL_SERVER_ERROR,
+                        "An unexpected error occurred. Please try again later.");
         problem.setTitle("Internal server error");
         // A stable code the frontend can switch on, unlike the human-readable text.
         problem.setProperty("code", "INTERNAL_ERROR");

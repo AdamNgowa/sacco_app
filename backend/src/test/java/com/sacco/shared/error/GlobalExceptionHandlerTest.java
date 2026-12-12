@@ -28,8 +28,7 @@ import org.springframework.web.bind.annotation.RestController;
 @Import(GlobalExceptionHandlerTest.TestEndpoints.class)
 class GlobalExceptionHandlerTest {
 
-    @Autowired
-    private MockMvc mockMvc;
+    @Autowired private MockMvc mockMvc;
 
     // Fake endpoints that exist only for this test and never ship with the app.
     @RestController
@@ -49,18 +48,24 @@ class GlobalExceptionHandlerTest {
     }
 
     // A tiny request with one rule: the name cannot be empty.
-    record NameRequest(@NotBlank String name) {
-    }
+    record NameRequest(@NotBlank String name) {}
 
     @Test
     void unexpectedExceptionBecomesAGenericProblemDetail() throws Exception {
-        MvcResult result = mockMvc.perform(get("/test/boom"))
-                .andExpect(status().isInternalServerError())
-                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
-                .andExpect(jsonPath("$.status").value(500))
-                .andExpect(jsonPath("$.code").value("INTERNAL_ERROR"))
-                .andExpect(jsonPath("$.detail").value("An unexpected error occurred. Please try again later."))
-                .andReturn();
+        MvcResult result =
+                mockMvc.perform(get("/test/boom"))
+                        .andExpect(status().isInternalServerError())
+                        .andExpect(
+                                content()
+                                        .contentTypeCompatibleWith(
+                                                MediaType.APPLICATION_PROBLEM_JSON))
+                        .andExpect(jsonPath("$.status").value(500))
+                        .andExpect(jsonPath("$.code").value("INTERNAL_ERROR"))
+                        .andExpect(
+                                jsonPath("$.detail")
+                                        .value(
+                                                "An unexpected error occurred. Please try again later."))
+                        .andReturn();
 
         // The whole point of the catch-all: the client must never see the real cause.
         assertThat(result.getResponse().getContentAsString())
@@ -69,14 +74,16 @@ class GlobalExceptionHandlerTest {
 
     @Test
     void invalidRequestBodyListsTheFieldsThatFailed() throws Exception {
-        mockMvc.perform(post("/test/validate")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"name\":\"\"}"))
+        mockMvc.perform(
+                        post("/test/validate")
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content("{\"name\":\"\"}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"))
                 .andExpect(jsonPath("$.fieldErrors[0].field").value("name"))
-                // We only check that a message exists, because its wording depends on the language setting.
+                // We only check that a message exists, because its wording depends on the language
+                // setting.
                 .andExpect(jsonPath("$.fieldErrors[0].message").isNotEmpty());
     }
 

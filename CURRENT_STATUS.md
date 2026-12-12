@@ -90,9 +90,9 @@ Phase 0 is done in slices, not all at once. Slice A is needed before Phase 2 (0.
 - 1.6.5 Upgrade `actions/setup-java` from v4 to v5 — DONE
 
 ### 1.7 Structure and quality (Pass 2)
-- 1.7.1 OpenAPI / Swagger UI
-- 1.7.2 `test` and `prod` profiles
-- 1.7.3 Formatting and linting
+- 1.7.1 OpenAPI / Swagger UI - DONE
+- 1.7.2 `test` and `prod` profiles - DONE
+- 1.7.3 Formatting and linting - DONE
 - 1.7.4 `.gitattributes` for line endings (removes the LF/CRLF warnings) - DONE
 
 ### 1.8 Frontend skeleton
