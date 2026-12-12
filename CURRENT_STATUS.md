@@ -73,7 +73,7 @@ Phase 0 is done in slices, not all at once. Slice A is needed before Phase 2 (0.
 - 1.4.1 Testcontainers dependencies (PostgreSQL) — DONE
 - 1.4.2 Shared integration test base class (one context, one container) — DONE
 - 1.4.3 Default `contextLoads` test replaced by a Testcontainers-based test — DONE
-- 1.4.4 Test profile configuration (`src/test/resources`)
+- 1.4.4 Test profile configuration (`src/test/resources`) - DONE
 - 1.4.5 First meaningful test: Flyway migration applies on a clean database — DONE
 
 ### 1.5 Error handling (Pass 2)
