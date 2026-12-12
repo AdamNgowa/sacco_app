@@ -58,7 +58,7 @@ Phase 0 is done in slices, not all at once. Slice A is needed before Phase 2 (0.
 - 1.2.4 First commit and push to GitHub — DONE
 - 1.2.5 `PROJECT_CHARTER.md` committed — DONE
 - 1.2.6 `CURRENT_STATUS.md` committed — DONE
-- 1.2.7 README with disclaimer, run instructions and license choice
+- 1.2.7 README with disclaimer, run instructions and license choice - DONE
 
 ### 1.3 Backend skeleton (Pass 1)
 - 1.3.1 Project generated with Spring Initializr and builds on Java 21 — DONE
