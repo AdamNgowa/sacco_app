@@ -13,7 +13,7 @@ public class TestcontainersConfiguration {
 
     // Same major version as docker-compose.yml, so tests behave like our real database.
     // Spring Boot reads this container's address and credentials and uses them
-    // instead of the datasource settings in application-dev.properties.
+    // instead of any datasource settings in the application properties
     @Bean
     @ServiceConnection
     PostgreSQLContainer postgresContainer() {
