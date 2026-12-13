@@ -1,7 +1,7 @@
 # CURRENT STATUS
 
-**Last updated:** 2026-12-01
-**Active phase:** Phase 1, Foundations (Pass 1 done, Pass 2 in progress)
+**Last updated:** 2026-12-12
+**Active phase:** Phase 1, Foundations (Pass 1 done, Pass 2 nearly done)
 
 > This file is dynamic. Add, remove or reorder tasks as we learn. A task that ends with DONE is finished and verified. A task without it is not done yet. Verify against the real source files, never against memory.
 > This file covers Phase 0 and Phase 1 only. When a phase is finished, keep a copy of its status and start a new section for the next phase.
@@ -18,9 +18,13 @@
 | Database | PostgreSQL 17 in Docker, host port **5433** (container port 5432) |
 | Migrations | Flyway 12.4, baseline `V1` applied |
 | ORM | Hibernate 7.4 via Spring Data JPA |
-| Config | `dev` profile reads the repo-root `.env` (single source of truth) |
-| Tests | JUnit 5, AssertJ, MockMvc with `@WebMvcTest`, Testcontainers (`postgres:17`) |
-| CI | GitHub Actions, `ubuntu-latest`, Java 21 (Temurin), workflow in `.github/workflows/ci.yml` |
+| Profiles | `dev` (reads repo-root `.env`), `test`, `prod`. **No default**: always chosen explicitly |
+| API docs | springdoc 3.x, Swagger UI on in dev/test, off in prod |
+| Formatting | Spotless (google-java-format, AOSP style), checked in `verify` |
+| Tests | JUnit 5, AssertJ, MockMvc, Testcontainers (`postgres:17`) |
+| CI | GitHub Actions: build and tests, secret scan (gitleaks) |
+| Local checks | `.githooks/pre-commit` runs gitleaks on staged changes |
+| License | All rights reserved (decided 2026-12) |
 | Repo | github.com/AdamNgowa/sacco_app, branch `main` |
 
 ---
@@ -58,7 +62,7 @@ Phase 0 is done in slices, not all at once. Slice A is needed before Phase 2 (0.
 - 1.2.4 First commit and push to GitHub — DONE
 - 1.2.5 `PROJECT_CHARTER.md` committed — DONE
 - 1.2.6 `CURRENT_STATUS.md` committed — DONE
-- 1.2.7 README with disclaimer, run instructions and license choice - DONE
+- 1.2.7 README with disclaimer, run instructions and license choice — DONE
 
 ### 1.3 Backend skeleton (Pass 1)
 - 1.3.1 Project generated with Spring Initializr and builds on Java 21 — DONE
@@ -73,7 +77,7 @@ Phase 0 is done in slices, not all at once. Slice A is needed before Phase 2 (0.
 - 1.4.1 Testcontainers dependencies (PostgreSQL) — DONE
 - 1.4.2 Shared integration test base class (one context, one container) — DONE
 - 1.4.3 Default `contextLoads` test replaced by a Testcontainers-based test — DONE
-- 1.4.4 Test profile configuration (`src/test/resources`) - DONE
+- 1.4.4 Test profile configuration (`src/test/resources`) — DONE
 - 1.4.5 First meaningful test: Flyway migration applies on a clean database — DONE
 
 ### 1.5 Error handling (Pass 2)
@@ -86,38 +90,45 @@ Phase 0 is done in slices, not all at once. Slice A is needed before Phase 2 (0.
 - 1.6.1 GitHub Actions workflow: build and test on every push — DONE
 - 1.6.2 Testcontainers tests run in CI — DONE
 - 1.6.3 Secret scanning in CI — DONE
-- 1.6.4 Local secret scanning - DONE
+- 1.6.4 Local secret scanning as a pre-commit hook — DONE
 - 1.6.5 Upgrade `actions/setup-java` from v4 to v5 — DONE
 
 ### 1.7 Structure and quality (Pass 2)
-- 1.7.1 OpenAPI / Swagger UI - DONE
-- 1.7.2 `test` and `prod` profiles - DONE
-- 1.7.3 Formatting and linting - DONE
-- 1.7.4 `.gitattributes` for line endings (removes the LF/CRLF warnings) - DONE
+- 1.7.1 OpenAPI / Swagger UI — DONE
+- 1.7.2 `test` and `prod` profiles — DONE
+- 1.7.3 Formatting (Spotless) — DONE
+- 1.7.4 `.gitattributes` for line endings — DONE
 
 ### 1.8 Frontend skeleton
-- 1.8.1 React + TypeScript project with Vite
+- 1.8.1 React + TypeScript project with Vite - DONE
 - 1.8.2 TailwindCSS
 - 1.8.3 Shared API client
 - 1.8.4 Health check page calling the backend
 - 1.8.5 CORS configuration for local development
+- 1.8.6 CI job for the frontend (lint and build)
 
 ### 1.9 Phase 1 deliverable
 - 1.9.1 Green CI on a properly structured, mostly empty project
-- 1.9.2 `FOLDER_STRUCTURE.md` generated and verified against the source
+- 1.9.2 `FOLDER_STRUCTURE.md` updated and verified against the source
 
 ---
 
 ## NEXT STEP
 
-1.7 Structure and quality (Pass 2)
+1.8 Frontend skeleton (check Node and npm first)
+
 ---
 
 ## Open notes
 
-- When `.env` is missing, Spring does **not** report a missing property. It sends the literal text `${POSTGRES_PASSWORD}` as the password, so the failure shows up as a database authentication error. Startup validation (a Phase 2 task) should turn this into a clear message.
+- **Profiles:** never chosen by a file. Dev: type `dev` in IntelliJ's Active profiles, or `./mvnw spring-boot:run "-Dspring-boot.run.profiles=dev"`. Prod: `SPRING_PROFILES_ACTIVE=prod`.
+- **New clone setup:** run `git config core.hooksPath .githooks` once and install `gitleaks`.
+- **Before committing:** run `./mvnw spotless:apply` in `backend/`. CI fails on unformatted code.
+- **Docker:** if many integration tests error with "ApplicationContext failure threshold exceeded", check Docker Desktop is running (`docker ps`).
+- When `.env` is missing, Spring sends the literal text `${POSTGRES_PASSWORD}` as the password, so it shows up as a database authentication error. Startup validation (Phase 2) should give a clear message.
 - Port 5433 is used on the host because Windows blocked 5432 on this machine.
-- A backend started from the repo root and one started from `backend/` both find `.env` (two import paths in `application-dev.properties`).
-- `backend/mvnw` must stay executable in Git (mode `100755`), or CI on Linux fails. Windows records `100644` by default, so a newly added script needs `git update-index --chmod=+x`.
-- CI has no `.env` file and the tests still pass, which proves they do not depend on a developer's machine.
-- Test runs print a Mockito "self-attaching" warning. It is only a heads-up about future Java versions, so nothing needs doing yet.
+- `backend/mvnw` must stay executable in Git (mode `100755`), or CI on Linux fails. A newly added script needs `git update-index --chmod=+x`.
+- **Phase 2 (Security):** Swagger paths must be permitted in dev only, and CORS must be set inside the security filter chain.
+- **Phase 15:** verify at runtime that Swagger is off in prod. Today only the properties file is tested.
+- **Deferred:** Checkstyle and static analysis, until there is enough code to know which rules matter.
+- Test runs print a Mockito "self-attaching" warning. Harmless for now.
