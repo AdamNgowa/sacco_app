@@ -101,10 +101,10 @@ Phase 0 is done in slices, not all at once. Slice A is needed before Phase 2 (0.
 
 ### 1.8 Frontend skeleton
 - 1.8.1 React + TypeScript project with Vite - DONE
-- 1.8.2 TailwindCSS
-- 1.8.3 Shared API client
-- 1.8.4 Health check page calling the backend
-- 1.8.5 CORS configuration for local development
+- 1.8.2 TailwindCSS - DONE
+- 1.8.3 Shared API client - DONE
+- 1.8.4 Health check page calling the backend - DONE
+- 1.8.5 CORS configuration for local development - DONE
 - 1.8.6 CI job for the frontend (lint and build)
 
 ### 1.9 Phase 1 deliverable
