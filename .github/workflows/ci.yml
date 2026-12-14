@@ -39,6 +39,42 @@ jobs:
       - name: Build and run all tests
         run: ./mvnw --batch-mode verify
 
+  frontend-checks:
+    name: Frontend lint, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        # The npm project lives in frontend/, not in the repo root.
+        working-directory: frontend
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v5
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          # This path is relative to the repo root, not to working-directory.
+          cache-dependency-path: frontend/package-lock.json
+
+      # 'npm ci' installs exactly what package-lock.json says and fails if the
+      # lock file and package.json disagree. 'npm install' may change versions.
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      # Also type-checks everything first (tsc -b), then bundles the app.
+      - name: Build
+        run: npm run build
+
+
   # Runs alongside the build, on its own machine.
   # A secret that was committed and later deleted is still in git history
   # and still readable by everyone, os we scan every commit not just the latest one.
