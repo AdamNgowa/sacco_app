@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
+// GlobalExceptionHandler is a translator for exception that happen while handling a request
 // One place that decides what every failed request looks like to the client.
 // Controllers just throw meaningful exceptions; they never build error responses.
 // Extending ResponseEntityExceptionHandler keeps Spring's own handling for
@@ -71,5 +72,33 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         // A stable code the frontend can switch on, unlike the human-readable text.
         problem.setProperty("code", "INTERNAL_ERROR");
         return problem;
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleExceptionInternal(
+            Exception ex,
+            Object body,
+            HttpHeaders headers,
+            HttpStatusCode statusCode,
+            WebRequest request) {
+
+        // For Spring's own errors, "body" is null here and the parent builds the
+        // ProblemDetail itself. So we let the parent run first, then adjust its result.
+        ResponseEntity<Object> response =
+                super.handleExceptionInternal(ex, body, headers, statusCode, request);
+
+        if (response != null
+                && response.getBody() instanceof ProblemDetail problem
+                && (problem.getProperties() == null
+                        || !problem.getProperties().containsKey("code"))) {
+            problem.setProperty("code", codeFor(statusCode));
+        }
+        return response;
+    }
+
+    private static String codeFor(HttpStatusCode statusCode) {
+        return statusCode instanceof HttpStatus status
+                ? status.name()
+                : "HTTP_" + statusCode.value();
     }
 }
