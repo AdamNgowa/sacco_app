@@ -1,41 +1,41 @@
-import { useEffect, useState } from "react";
-import { ApiError } from "../../shared/api/ApiError";
-import { apiRequest } from "../../shared/api/client";
+import { useEffect, useState } from 'react'
+import { ApiError } from '../../shared/api/ApiError'
+import { apiRequest } from '../../shared/api/client'
 
 // What Spring Boot Actuator sends back from /actuator/health.
 interface HealthResponse {
-  status: string;
+  status: string
 }
 
 // The page is always in exactly one of these three situations.
 type HealthState =
-  | { phase: "loading" }
-  | { phase: "done"; status: string }
-  | { phase: "failed"; message: string; code: string | undefined };
+  | { phase: 'loading' }
+  | { phase: 'done'; status: string }
+  | { phase: 'failed'; message: string; code: string | undefined }
 
 export function HealthPage() {
-  const [state, setState] = useState<HealthState>({ phase: "loading" });
+  const [state, setState] = useState<HealthState>({ phase: 'loading' })
 
   // Runs once, when the page first appears.
   useEffect(() => {
-    apiRequest<HealthResponse>("/actuator/health")
-      .then((health) => setState({ phase: "done", status: health.status }))
+    apiRequest<HealthResponse>('/actuator/health')
+      .then((health) => setState({ phase: 'done', status: health.status }))
       .catch((error: unknown) => {
         if (error instanceof ApiError) {
           setState({
-            phase: "failed",
+            phase: 'failed',
             message: error.message,
             code: error.code,
-          });
+          })
         } else {
           setState({
-            phase: "failed",
-            message: "Unexpected error.",
+            phase: 'failed',
+            message: 'Unexpected error.',
             code: undefined,
-          });
+          })
         }
-      });
-  }, []);
+      })
+  }, [])
 
   return (
     <main className="mx-auto max-w-md p-8">
@@ -43,24 +43,22 @@ export function HealthPage() {
       <p className="mt-1 text-sm text-gray-500">Backend connection</p>
 
       <div className="mt-6 rounded-lg border border-gray-300 p-4" role="status">
-        {state.phase === "loading" && <p>Checking the backend…</p>}
+        {state.phase === 'loading' && <p>Checking the backend…</p>}
 
-        {state.phase === "done" && (
+        {state.phase === 'done' && (
           <p>
             Backend status: <strong>{state.status}</strong>
           </p>
         )}
 
-        {state.phase === "failed" && (
+        {state.phase === 'failed' && (
           <>
             <p className="font-medium text-red-600">Cannot reach the backend</p>
             <p className="mt-1 text-sm">{state.message}</p>
-            {state.code && (
-              <p className="mt-1 text-xs text-gray-500">Code: {state.code}</p>
-            )}
+            {state.code && <p className="mt-1 text-xs text-gray-500">Code: {state.code}</p>}
           </>
         )}
       </div>
     </main>
-  );
+  )
 }

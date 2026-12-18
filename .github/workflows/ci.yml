@@ -74,6 +74,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Check formatting
+        run: npm run format:check
+
 
   # Runs alongside the build, on its own machine.
   # A secret that was committed and later deleted is still in git history

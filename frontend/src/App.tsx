@@ -1,7 +1,7 @@
-import { HealthPage } from "./features/health/HealthPage";
+import { HealthPage } from './features/health/HealthPage'
 
 function App() {
-  return <HealthPage />;
+  return <HealthPage />
 }
 
-export default App;
+export default App
